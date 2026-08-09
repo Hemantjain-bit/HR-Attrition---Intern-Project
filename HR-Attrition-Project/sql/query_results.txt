@@ -1,0 +1,121 @@
+### Q1: Overall attrition rate
+
+attrition  employee_count  percentage
+       No            1233       83.88
+      Yes             237       16.12
+
+
+### Q2: Attrition rate by department
+
+       department_name  total_employees  employees_left  attrition_rate_pct
+                 Sales              446              92               20.63
+       Human Resources               63              12               19.05
+Research & Development              961             133               13.84
+
+
+### Q3: Attrition rate by job role
+
+             jobrole_name  total_employees  attrition_rate_pct
+     Sales Representative               83               39.76
+    Laboratory Technician              259               23.94
+          Human Resources               52               23.08
+          Sales Executive              326               17.48
+       Research Scientist              292               16.10
+   Manufacturing Director              145                6.90
+Healthcare Representative              131                6.87
+                  Manager              102                4.90
+        Research Director               80                2.50
+
+
+### Q4: Average tenure (years at company) by job role
+
+             jobrole_name  avg_years_at_company
+                  Manager                  14.4
+        Research Director                  10.9
+Healthcare Representative                   8.4
+   Manufacturing Director                   7.6
+          Sales Executive                   7.5
+          Human Resources                   5.3
+       Research Scientist                   5.1
+    Laboratory Technician                   5.0
+     Sales Representative                   2.9
+
+
+### Q5: Attrition rate by overtime status
+
+overtime  total_employees  attrition_rate_pct
+      No             1054               10.44
+     Yes              416               30.53
+
+
+### Q6: Average monthly income - stayed vs left
+
+attrition  avg_monthly_income
+       No              6833.0
+      Yes              4787.0
+
+
+### Q7: Attrition rate by marital status
+
+marital_status  total_employees  attrition_rate_pct
+        Single              470               25.53
+       Married              673               12.48
+      Divorced              327               10.09
+
+
+### Q8: Employees with low job satisfaction (1 or 2) who left
+
+ job_satisfaction  employees_left
+                1              66
+                2              46
+                3              73
+                4              52
+
+
+### Q9: Salary rank within each department (window function)
+
+department_name  employee_id  monthly_income  salary_rank_in_dept
+Human Resources          957           19717                    1
+Human Resources         1155           19658                    2
+Human Resources         1402           19636                    3
+Human Resources          539           19189                    4
+Human Resources          536           19141                    5
+Human Resources          106           18844                    6
+Human Resources          478           18200                    7
+Human Resources          113           17328                    8
+Human Resources         1000           16799                    9
+Human Resources         1097           16437                   10
+Human Resources          963           14026                   11
+Human Resources          511           10725                   12
+Human Resources          790           10482                   13
+Human Resources          441            9950                   14
+Human Resources         1244            9756                   15
+
+
+### Q10: Distance from home - average, stayed vs left
+
+attrition  avg_distance_from_home
+       No                     8.9
+      Yes                    10.6
+
+
+### Q11 (Extra / Insight): Simple "flight risk" query
+
+ employee_id        department_name           jobrole_name  job_satisfaction overtime  years_at_company
+           7 Research & Development  Laboratory Technician                 1      Yes                 1
+          39 Research & Development     Research Scientist                 1      Yes                 1
+          58 Research & Development  Laboratory Technician                 1      Yes                 2
+          78 Research & Development      Research Director                 1      Yes                 0
+         176 Research & Development     Research Scientist                 1      Yes                 2
+         888 Research & Development      Research Director                 1      Yes                 1
+        1193 Research & Development  Laboratory Technician                 1      Yes                 2
+        1230 Research & Development Manufacturing Director                 1      Yes                 1
+        1437                  Sales   Sales Representative                 1      Yes                 2
+         158 Research & Development     Research Scientist                 2      Yes                 1
+         370 Research & Development     Research Scientist                 2      Yes                 2
+         390 Research & Development Manufacturing Director                 2      Yes                 1
+         692 Research & Development     Research Scientist                 2      Yes                 1
+         816 Research & Development     Research Scientist                 2      Yes                 2
+         926 Research & Development     Research Scientist                 2      Yes                 1
+        1316 Research & Development     Research Scientist                 2      Yes                 1
+
