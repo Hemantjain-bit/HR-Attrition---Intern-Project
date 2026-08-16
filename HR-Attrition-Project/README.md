@@ -17,7 +17,7 @@ covering demographics, compensation, satisfaction, and tenure.
 | Week | What was done |
 |---|---|
 | 1 | Cleaned and profiled the dataset; verified data quality issues (compensation field inconsistencies, zero-variance columns); ran initial EDA |
-| 2 | Designed a star-schema SQL database; wrote 11 business queries including a window-function salary ranking and a "flight risk" query |
+| 2 | Designed a star-schema database in Microsoft SQL Server (fact + 3 dimension tables); wrote 11 business queries including a window-function salary ranking and a "flight risk" query |
 | 3 | Statistically validated Week 1's findings (chi-square, t-test); checked multicollinearity (VIF); engineered 2 new features; confirmed SMOTE for class imbalance |
 | 4 | Trained and honestly compared Logistic Regression vs XGBoost; added SHAP explainability |
 | 5 | Built a Power BI dashboard with department drill-downs, risk-tier views, and retention ROI cards |
@@ -47,7 +47,9 @@ HR-Attrition-Project/
     01_data_cleaning_eda.ipynb              → Week 1
     02_statistical_analysis_feature_engineering.ipynb  → Week 3
     03_predictive_modeling.ipynb            → Week 4
-  sql/                            → star schema, business queries, SQLite database (Week 2)
+  sql/                            → SQL Server star schema, business queries (Week 2)
+                                     (schema_and_load_sqlserver.sql = schema + data load, business_queries_sqlserver.sql = 11 business queries)
+                                     (schema.sql, load_to_sql.py, hr_attrition.db = earlier SQLite version, kept for reference)
   models/                         → trained XGBoost model (Week 4)
   powerbi/                        → DAX/build guide + .pbix dashboard (Week 5)
   streamlit_app/                  → interactive web app (Week 7 bonus)
@@ -70,7 +72,7 @@ streamlit run streamlit_app/app.py
 ```
 
 ## Tools Used
-Python (pandas, scikit-learn, XGBoost, SHAP), SQL (SQLite), Power BI, Streamlit.
+Python (pandas, scikit-learn, XGBoost, SHAP), Microsoft SQL Server (SSMS), Power BI, Streamlit.
 
 ## Status
 Weeks 1-4, 6, and 7 are fully built and executed with real, verified results. Week 5 (Power BI dashboard)
