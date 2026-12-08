@@ -89,7 +89,7 @@ where a retention budget would have the most impact.**
 
 ---
 
-## 5. Future Scope (for Week 7 / closing slide)
+## 5. Future Scope 
 
 - Automate this scoring pipeline to run on a live HRMS feed instead of a static CSV
 - A/B test one of the above recommendations (e.g. overtime cap in R&D) and re-measure attrition after

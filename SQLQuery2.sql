@@ -1,8 +1,11 @@
 -- Q1: Overall attrition rate
+
+USE HR_Attrition;
+GO
 SELECT
     attrition,
     COUNT(*) AS employee_count,
-    ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM fact_employee_attrition), 2) AS percentage
+    ROUND(100.00 * COUNT(*) / (SELECT COUNT(*) FROM fact_employee_attrition), 2) AS percentage
 FROM fact_employee_attrition
 GROUP BY attrition;
 
@@ -73,6 +76,17 @@ SELECT
     COUNT(*) AS employees_left
 FROM fact_employee_attrition
 WHERE attrition = 'Yes'
+GROUP BY job_satisfaction
+ORDER BY job_satisfaction;
+
+
+--- in terms of percentage
+SELECT
+    job_satisfaction,
+    COUNT(*) AS total_employees,
+    SUM(CASE WHEN attrition = 'Yes' THEN 1 ELSE 0 END) AS employees_left,
+    ROUND(100.0 * SUM(CASE WHEN attrition = 'Yes' THEN 1 ELSE 0 END) / COUNT(*), 2) AS attrition_rate_pct
+FROM fact_employee_attrition
 GROUP BY job_satisfaction
 ORDER BY job_satisfaction;
 
