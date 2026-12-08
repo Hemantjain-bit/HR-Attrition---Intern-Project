@@ -1,4 +1,4 @@
-# Data Dictionary — HR Analytics Employee Attrition Dataset
+# Data Dictionary — IBM HR Analytics Employee Attrition Dataset
 
 1,470 rows × 35 columns (raw). 31 columns retained after Week 1 cleaning.
 
@@ -46,3 +46,8 @@
 - `StandardHours` — constant value `80` for all 1,470 rows
 - `EmployeeNumber` — unique ID, no analytical signal
 
+## Data Quality Finding: Compensation Field Inconsistency
+`DailyRate`, `HourlyRate`, `MonthlyRate`, and `MonthlyIncome` were cross-correlated and found to have
+near-zero correlation with each other (all |r| < 0.04), and implied values (e.g. `MonthlyRate / 30`) do not
+match `DailyRate`. This indicates these fields are independently/synthetically generated rather than
+derived from a single real payroll system — documented rather than assumed reliable.
